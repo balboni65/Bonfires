@@ -22,15 +22,6 @@ public class CreativeTabSetup {
                 .icon(() -> new ItemStack(ItemSetup.coiled_sword.get()))
                 .displayItems((pParams, pOutput) -> {
                     ItemSetup.ITEMS.getEntries().stream().map(RegistryObject::get).map(ItemStack::new).toList().forEach(pOutput::accept);
-                    for (int i = 3; i < 16; ++i) {
-                        ItemStack stack = new ItemStack(ItemSetup.estus_flask.get());
-                        stack.setTag(new CompoundTag());
-                        if (stack.getTag() != null) {
-                            stack.getTag().putInt("uses", i);
-                            stack.getTag().putInt("estus", i);
-                        }
-                        pOutput.accept(stack);
-                    }
                     ItemStack stack = new ItemStack(BlockSetup.ash_bone_pile.get());
                     stack.setTag(new CompoundTag());
                     if (stack.getTag() != null) {

@@ -3,9 +3,17 @@
   "category": "equipment",
   "group": "bonfires",
   "ingredients": [
-    {
-      "tag": "forge:rods/blaze"
-    },
+    [
+      {
+        "item": "minecraft:lava_bucket"
+      },
+      {
+        "item": "minecraft:magma_block"
+      },
+      {
+        "item": "minecraft:blaze_rod"
+      }
+    ],
     {
       "tag": "forge:ender_pearls"
     },

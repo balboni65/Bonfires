@@ -8,17 +8,13 @@ import net.minecraftforge.client.gui.widget.ExtendedButton;
 import wehavecookies56.bonfires.bonfire.Bonfire;
 import wehavecookies56.bonfires.client.gui.BonfireScreen;
 
-import java.awt.*;
-
 public class BonfireButton extends ExtendedButton {
 
-    private BonfireScreen parent;
+    private final BonfireScreen parent;
     private Bonfire bonfire;
 
     public BonfireButton(BonfireScreen parent, int id, int x, int y) {
-        super(x, y, 93, Minecraft.getInstance().font.lineHeight+4, Component.empty(), button -> {
-            parent.action(id);
-        });
+        super(x, y, 93, Minecraft.getInstance().font.lineHeight + 4, Component.empty(), button -> parent.action(id));
         this.parent = parent;
     }
 
@@ -32,37 +28,54 @@ public class BonfireButton extends ExtendedButton {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        if (bonfire != null) {
-            if (bonfire.getDimension() == parent.tabs[parent.dimTabSelected-5].getDimension()) {
-                setMessage(Component.translatable(bonfire.getName()));
-                if (visible) {
-                    Font fontrenderer = Minecraft.getInstance().font;
-                    int colour = new Color(255, 255, 255).hashCode();
-                    if (parent.bonfireSelected >= parent.BONFIRE1) {
-                        if (parent.bonfires != null) {
-                            if (parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()) != null) {
-                                if (parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()).get(parent.bonfirePage) != null) {
-                                    if (parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()).get(parent.bonfirePage).get(parent.bonfireSelected - 11) != null) {
-                                        Bonfire b = parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()).get(parent.bonfirePage).get(parent.bonfireSelected - 11);
-                                        if (bonfire == b) {
-                                            colour = 46339;
-                                            guiGraphics.fill(getX(), getY(), getX() + width, getY() + height, 0xFF777777);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (mouseX >= getX() && mouseX <= getX() + width && mouseY >= getY() && mouseY <= getY() + height) {
-                        guiGraphics.fill(getX(), getY(), getX() + width, getY() + height, 0xFF777777);
-                    }
-                    parent.drawCenteredStringNoShadow(guiGraphics, fontrenderer, getMessage().getString(), this.getX() + width / 2, this.getY() + height / 2, colour);
-                }
-            }
-        } else {
+        if (bonfire == null) {
             visible = false;
             setMessage(Component.empty());
+            return;
         }
-    }
 
+        if (!bonfire.getDimension().equals(parent.tabs[parent.dimTabSelected - 5].getDimension())) {
+            return;
+        }
+
+        setMessage(Component.translatable(bonfire.getName()));
+
+        if (!visible) {
+            return;
+        }
+
+        Font font = Minecraft.getInstance().font;
+        int color = 0xFFFFFF;
+
+        if (parent.bonfireSelected >= parent.BONFIRE1
+                && parent.bonfires != null
+                && parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()) != null
+                && parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()).get(parent.bonfirePage) != null
+                && parent.bonfires.get(parent.tabs[parent.dimTabSelected - 5].getDimension()).get(parent.bonfirePage).size() > (parent.bonfireSelected - 11)) {
+
+            Bonfire selected = parent.bonfires
+                    .get(parent.tabs[parent.dimTabSelected - 5].getDimension())
+                    .get(parent.bonfirePage)
+                    .get(parent.bonfireSelected - 11);
+
+            if (bonfire == selected) {
+                color = 46339;
+                guiGraphics.fill(getX(), getY(), getX() + width, getY() + height, 0xFF777777);
+            }
+        }
+
+        if (mouseX >= getX() && mouseX <= getX() + width && mouseY >= getY() && mouseY <= getY() + height) {
+            guiGraphics.fill(getX(), getY(), getX() + width, getY() + height, 0xFF777777);
+        }
+
+        String text = getMessage().getString();
+        guiGraphics.drawString(
+                font,
+                text,
+                getX() + width / 2 - font.width(text) / 2,
+                getY() + height / 2 - font.lineHeight / 2,
+                color,
+                false
+        );
+    }
 }

@@ -4,15 +4,16 @@
   "group": "bonfires",
   "key": {
     "A": {
-      "item": "bonfires:ash_pile"
+      "tag": "forge:bones"
     },
     "B": {
-      "item": "bonfires:homeward_bone"
+      "tag": "forge:gravel"
     }
   },
   "pattern": [
-    "BBB",
-    "AAA"
+    "   ",
+    "AAA",
+    "BBB"
   ],
   "result": {
     "item": "bonfires:ash_bone_pile"

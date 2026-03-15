@@ -54,7 +54,7 @@ import wehavecookies56.bonfires.bonfire.Bonfire;
 import wehavecookies56.bonfires.bonfire.BonfireRegistry;
 import wehavecookies56.bonfires.data.BonfireHandler;
 import wehavecookies56.bonfires.data.DiscoveryHandler;
-import wehavecookies56.bonfires.data.EstusHandler;
+import wehavecookies56.bonfires.data.LastRestedHandler;
 import wehavecookies56.bonfires.packets.PacketHandler;
 import wehavecookies56.bonfires.packets.client.*;
 import wehavecookies56.bonfires.packets.server.LightBonfire;
@@ -152,11 +152,6 @@ public class AshBonePileBlock extends Block implements EntityBlock {
                                 return InteractionResult.SUCCESS;
                             }
                         }
-                        if (BonfiresConfig.Common.repairEquipment) {
-                            player.getInventory().items.forEach(this::repair);
-                            player.getInventory().armor.forEach(this::repair);
-                            player.getInventory().offhand.forEach(this::repair);
-                        }
                         DiscoveryHandler.IDiscoveryHandler discoveryHandler = DiscoveryHandler.getHandler(player);
                         BonfireRegistry registry = BonfireHandler.getServerHandler(world.getServer()).getRegistry();
                         if (registry.getBonfire(te.getID()).isPublic() || registry.getBonfire(te.getID()).getOwner().equals(player.getUUID())) {
@@ -166,22 +161,12 @@ public class AshBonePileBlock extends Block implements EntityBlock {
                             registry = registry.getFilteredRegistry(discoveryHandler.getDiscovered().keySet().stream().toList());
                         }
                         if (registry.getBonfire(te.getID()) != null) {
-                            for (int i = 0; i < player.getInventory().items.size(); i++) {
-                                if (!ItemStack.isSameItem(player.getInventory().getItem(i), ItemStack.EMPTY)) {
-                                    if (player.getInventory().getItem(i).getItem() == ItemSetup.estus_flask.get()) {
-                                        if (player.getInventory().getItem(i).hasTag()) {
-                                            player.getInventory().getItem(i).getTag().putInt("estus", player.getInventory().getItem(i).getTag().getInt("uses"));
-                                        }
-                                    }
-                                }
-                            }
-                            PacketHandler.sendTo(new OpenBonfireGUI(te, BonfireRegistry.getOwnerNames(world.getServer()), registry, BonfiresConfig.Common.enableReinforcing), (ServerPlayer) player);
+                            PacketHandler.sendTo(new OpenBonfireGUI(te, BonfireRegistry.getOwnerNames(world.getServer()), registry), (ServerPlayer) player);
                             player.heal(player.getMaxHealth());
                             if (!BonfiresConfig.Common.disableBonfireRespawn) {
                                 ((ServerPlayer) player).setRespawnPosition(te.getLevel().dimension(), te.getBlockPos(), player.getYRot(), false, true);
                             }
-                            EstusHandler.getHandler(player).setLastRested(te.getID());
-                            PacketHandler.sendTo(new SyncEstusData(EstusHandler.getHandler(player)), (ServerPlayer) player);
+                            LastRestedHandler.getHandler(player).setLastRested(te.getID());
                             PacketHandler.sendTo(new SyncDiscoveryData(DiscoveryHandler.getHandler(player)), (ServerPlayer) player);
                         } else {
                             //Bonfire lit but not in data, so should not be lit
@@ -195,9 +180,7 @@ public class AshBonePileBlock extends Block implements EntityBlock {
                 if (player.getItemInHand(hand) != ItemStack.EMPTY) {
                     if (player.getItemInHand(hand).getItem() == ItemSetup.coiled_sword.get()) {
                         placeItem(world, te, pos, player, hand, BonfireTileEntity.BonfireType.BONFIRE);
-                    }/*else if (player.getHeldItemMainhand().getItem() == Bonfires.coiledSwordFragment) {
-                        placeItem(world, te, pos, playerIn, TileEntityBonfire.BonfireType.PRIMAL);
-                    }*/
+                    }
                     world.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
                     return InteractionResult.PASS;
                 }
@@ -259,8 +242,8 @@ public class AshBonePileBlock extends Block implements EntityBlock {
                 if (te != null) {
                     if (te.isBonfire()) {
                         if (!state.getValue(EXPLODED)) {
-                            ItemEntity fragment = new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(ItemSetup.coiled_sword_fragment.get()));
-                            world.addFreshEntity(fragment);
+                            ItemEntity coiled_sword = new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(ItemSetup.coiled_sword.get()));
+                            world.addFreshEntity(coiled_sword);
                         }
                     }
                     if (te.isLit()) {
@@ -288,13 +271,11 @@ public class AshBonePileBlock extends Block implements EntityBlock {
 
     @Override
     public void onBlockExploded(BlockState state, Level world, BlockPos pos, Explosion explosion) {
-        if (BonfiresConfig.Common.enableUBSBonfire) {
-            if (!world.isClientSide) {
-                ItemEntity shard = new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(ItemSetup.undead_bone_shard.get()));
-                world.addFreshEntity(shard);
-                state = state.setValue(EXPLODED, true);
-                world.setBlock(pos, state, 3);
-            }
+        if (!world.isClientSide) {
+            ItemEntity coiled_sword = new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(ItemSetup.coiled_sword.get()));
+            world.addFreshEntity(coiled_sword);
+            state = state.setValue(EXPLODED, true);
+            world.setBlock(pos, state, 3);
         }
         super.onBlockExploded(state, world, pos, explosion);
     }

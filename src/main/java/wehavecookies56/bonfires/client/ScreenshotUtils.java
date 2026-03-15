@@ -64,7 +64,6 @@ public class ScreenshotUtils {
         } finally {
             image.close();
         }
-        //Screenshot.grab(p.toFile(), nameNoInvalid + "_" + bonfireUUID.toString() + ".png", Minecraft.getInstance().getMainRenderTarget(), (m) -> {});
     }
 
     @SubscribeEvent

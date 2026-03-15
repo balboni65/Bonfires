@@ -1,10 +1,8 @@
 package wehavecookies56.bonfires.datagen;
 
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
-import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.Tags;
@@ -25,87 +23,33 @@ public class Recipes extends RecipeProvider {
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> recipeConsumer) {
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, BlockSetup.ash_block.get())
-                .requires(ItemSetup.ash_pile.get(), 9)
-                .group(Bonfires.modid)
-                .unlockedBy("has_ash_pile", InventoryChangeTrigger.TriggerInstance.hasItems(ItemSetup.ash_pile.get()))
-                .save(recipeConsumer);
-
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BlockSetup.ash_bone_pile.get())
-                .pattern("BBB")
+                .pattern("   ")
                 .pattern("AAA")
-                .define('A', ItemSetup.ash_pile.get())
-                .define('B', ItemSetup.homeward_bone.get())
+                .pattern("BBB")
+                .define('A', Tags.Items.BONES)
+                .define('B', Tags.Items.GRAVEL)
                 .group(Bonfires.modid)
-                .unlockedBy("has_ash_pile", InventoryChangeTrigger.TriggerInstance.hasItems(ItemSetup.ash_pile.get()))
-                .save(recipeConsumer);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemSetup.ash_pile.get(), 9)
-                .requires(BlockSetup.ash_block.get())
-                .group(Bonfires.modid)
-                .unlockedBy("has_ash_block", InventoryChangeTrigger.TriggerInstance.hasItems(BlockSetup.ash_block.get()))
+                .unlockedBy("has_bone", InventoryChangeTrigger.TriggerInstance.hasItems(Items.BONE))
                 .save(recipeConsumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ItemSetup.coiled_sword.get())
-                .pattern("OLO")
-                .pattern("FSF")
-                .pattern("OAO")
-                .define('O', Tags.Items.OBSIDIAN)
-                .define('L', Items.LAVA_BUCKET)
-                .define('F', Items.FIRE_CHARGE)
-                .define('S', Items.DIAMOND_SWORD)
-                .define('A', ItemSetup.ash_pile.get())
+                .pattern("CAC")
+                .pattern("CAC")
+                .pattern("CBC")
+                .define('A', Items.IRON_SWORD)
+                .define('B', Ingredient.of(Items.LAVA_BUCKET,Items.MAGMA_BLOCK, Items.BLAZE_ROD))
+                .define('C', Items.RAW_COPPER)
                 .group(Bonfires.modid)
-                .unlockedBy("has_ash_bone_pile", InventoryChangeTrigger.TriggerInstance.hasItems(BlockSetup.ash_bone_pile.get()))
-                .save(recipeConsumer);
-
-        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.FIRE_CHARGE), Ingredient.of(Items.IRON_SWORD), Ingredient.of(ItemSetup.coiled_sword_fragment.get()), RecipeCategory.COMBAT, ItemSetup.coiled_sword.get())
-                .unlocks("has_coiled_sword_fragment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemSetup.coiled_sword_fragment.get()))
-                .save(recipeConsumer, new ResourceLocation(Bonfires.modid, "coiled_sword_smithing"));
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BREWING, ItemSetup.estus_shard.get())
-                .requires(Tags.Items.GEMS_DIAMOND)
-                .requires(Items.BLAZE_POWDER)
-                .requires(Items.GOLDEN_APPLE)
-                .requires(Tags.Items.NUGGETS_GOLD)
-                .group(Bonfires.modid)
-                .unlockedBy("has_diamond", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Tags.Items.GEMS_DIAMOND).build()))
+                .unlockedBy("has_iron_sword", InventoryChangeTrigger.TriggerInstance.hasItems(Items.IRON_SWORD))
                 .save(recipeConsumer);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ItemSetup.homeward_bone.get())
-                .requires(Tags.Items.RODS_BLAZE)
+                .requires(Ingredient.of(Items.LAVA_BUCKET,Items.MAGMA_BLOCK, Items.BLAZE_ROD))
                 .requires(Tags.Items.ENDER_PEARLS)
                 .requires(Tags.Items.BONES)
                 .group(Bonfires.modid)
-                .unlockedBy("has_ender_pearl", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Tags.Items.ENDER_PEARLS).build()))
-                .save(recipeConsumer);
-
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(Tags.Items.OBSIDIAN), RecipeCategory.MISC, ItemSetup.titanite_shard.get(), 0.25F, 1000)
-                .unlockedBy("has_obsidian", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Tags.Items.OBSIDIAN).build()))
-                .save(recipeConsumer);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemSetup.large_titanite_shard.get())
-                .requires(ItemSetup.titanite_shard.get(), 5)
-                .group(Bonfires.modid)
-                .unlockedBy("has_titanite_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemSetup.titanite_shard.get()))
-                .save(recipeConsumer);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemSetup.titanite_chunk.get())
-                .requires(ItemSetup.large_titanite_shard.get(), 3)
-                .requires(Items.NETHERITE_SCRAP)
-                .group(Bonfires.modid)
-                .unlockedBy("has_large_titanite_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemSetup.large_titanite_shard.get()))
-                .save(recipeConsumer);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemSetup.titanite_slab.get())
-                .pattern("CCC")
-                .pattern("CEC")
-                .pattern("CCC")
-                .define('C', ItemSetup.titanite_chunk.get())
-                .define('E', Items.END_CRYSTAL)
-                .group(Bonfires.modid)
-                .unlockedBy("has_titanite_chunk", InventoryChangeTrigger.TriggerInstance.hasItems(ItemSetup.titanite_chunk.get()))
+                .unlockedBy("has_ender_pearl", has(Tags.Items.ENDER_PEARLS))
                 .save(recipeConsumer);
     }
 }

@@ -65,38 +65,18 @@ public class BonfiresConfig {
     }
 
     public static class Common {
-        public static boolean enableUBSBonfire = true;
-        public final ForgeConfigSpec.BooleanValue enableUBSBonfireConfig;
-
-        public static boolean enableReinforcing = true;
-        public final ForgeConfigSpec.BooleanValue enableReinforcingConfig;
-
-        public static List<String> reinforceBlacklist = new ArrayList<>();
-        public final ForgeConfigSpec.ConfigValue<List<? extends String>> reinforceBlacklistConfig;
-
         public static double bonfireMonsterCheckRadius = 8.0D;
         public final ForgeConfigSpec.DoubleValue bonfireMonsterCheckRadiusConfig;
 
-        public static boolean repairEquipment = false;
-        public final ForgeConfigSpec.BooleanValue repairEquipmentConfig;
-
         public static boolean bonfireDiscoveryMode = true;
         public final ForgeConfigSpec.BooleanValue bonfireDiscoveryModeConfig;
-
-        public static boolean disableAshDrops = false;
-        public final ForgeConfigSpec.BooleanValue disableAshDropsConfig;
 
         public static boolean disableBonfireRespawn = false;
         public final ForgeConfigSpec.BooleanValue disableBonfireRespawnConfig;
 
         public Common(ForgeConfigSpec.Builder builder) {
-            this.enableUBSBonfireConfig = builder.comment("Enable undead bone shard drops from blowing up a bonfire, default:true").define("Enable Undead Bone Shard drops", enableUBSBonfire);
-            this.enableReinforcingConfig = builder.comment("Enable weapon/tool reinforcing, default:true").define("Enable reinforcing", enableReinforcing);
-            this.reinforceBlacklistConfig = builder.worldRestart().comment("Disable specific items from being able to reinforce them").defineList("Reinforce item blacklist", reinforceBlacklist, input -> validateBlacklist((String) input));
             this.bonfireMonsterCheckRadiusConfig = builder.comment("The radius to check for Monsters around the Bonfire, set to 0 to disable, default:8.0").defineInRange("Bonfire Monster Check Radius", bonfireMonsterCheckRadius, 0, Double.MAX_VALUE);
-            this.repairEquipmentConfig = builder.comment("Repair tools and armour when using a Bonfire, default:false").define("Repair equipment", repairEquipment);
             this.bonfireDiscoveryModeConfig = builder.comment("Bonfire menu will only display Bonfires that the player has discovered, default:true").define("Enable Bonfire Discovery Mode", bonfireDiscoveryMode);
-            this.disableAshDropsConfig = builder.comment("Disable Ash drops from mobs killed with fire, default:false").define("Disable Ash Drops", disableAshDrops);
             this.disableBonfireRespawnConfig = builder.comment("Disable Bonfires setting your respawn point when using them or travelling to them, default:false").define("Disable Bonfire Respawn", disableBonfireRespawn);
         }
 
@@ -105,30 +85,10 @@ public class BonfiresConfig {
         }
     }
 
-    public static class Server {
-        public static double estusFlaskBaseHeal = 6;
-        public final ForgeConfigSpec.DoubleValue estusFlaskBaseHealConfig;
-
-        public static double estusFlaskHealPerLevel = 1;
-        public final ForgeConfigSpec.DoubleValue estusFlaskHealPerLevelConfig;
-
-        public static double reinforceDamagePerLevel = 0.5;
-        public final ForgeConfigSpec.DoubleValue reinforceDamagePerLevelConfig;
-
-        public Server(ForgeConfigSpec.Builder builder) {
-            this.estusFlaskBaseHealConfig = builder.comment("Set how much the Estus Flask heals by default, 1 = half a heart, default:6").defineInRange("Estus Flask Base Heal", estusFlaskBaseHeal, 0, Double.MAX_VALUE);
-            this.estusFlaskHealPerLevelConfig = builder.comment("Set the amount to increase Estus Flask healing per level, default:1").defineInRange("Estus Flask Heal Per Level", estusFlaskHealPerLevel, 0, Double.MAX_VALUE);
-            this.reinforceDamagePerLevelConfig = builder.comment("Set the amount to increase damage for reinforced tools per level, default:0.5").defineInRange("Reinforce Damage Per Level", reinforceDamagePerLevel, 0, Double.MAX_VALUE);
-        }
-
-    }
-
     public static final Client CLIENT;
     public static final ForgeConfigSpec CLIENT_SPEC;
     public static final Common COMMON;
     public static final ForgeConfigSpec COMMON_SPEC;
-    public static final Server SERVER;
-    public static final ForgeConfigSpec SERVER_SPEC;
 
     static {
         Pair<Client, ForgeConfigSpec> clientPair = new ForgeConfigSpec.Builder().configure(Client::new);
@@ -137,9 +97,6 @@ public class BonfiresConfig {
         Pair<Common, ForgeConfigSpec> commonPair = new ForgeConfigSpec.Builder().configure(Common::new);
         COMMON = commonPair.getLeft();
         COMMON_SPEC = commonPair.getRight();
-        Pair<Server, ForgeConfigSpec> serverPair = new ForgeConfigSpec.Builder().configure(Server::new);
-        SERVER = serverPair.getLeft();
-        SERVER_SPEC = serverPair.getRight();
     }
 
     @SubscribeEvent
@@ -154,18 +111,9 @@ public class BonfiresConfig {
             Client.disableBonfireParticles = CLIENT.disableBonfireParticlesConfig.get();
             Client.bonfireAmbientSound = CLIENT.bonfireAmbientSoundConfig.get();
         } else if (event.getConfig().getSpec() == COMMON_SPEC) {
-            Common.enableReinforcing = COMMON.enableReinforcingConfig.get();
-            Common.enableUBSBonfire = COMMON.enableUBSBonfireConfig.get();
-            Common.reinforceBlacklist = (List<String>) COMMON.reinforceBlacklistConfig.get();
             Common.bonfireMonsterCheckRadius = COMMON.bonfireMonsterCheckRadiusConfig.get();
-            Common.repairEquipment = COMMON.repairEquipmentConfig.get();
             Common.bonfireDiscoveryMode = COMMON.bonfireDiscoveryModeConfig.get();
-            Common.disableAshDrops = COMMON.disableAshDropsConfig.get();
             Common.disableBonfireRespawn = COMMON.disableBonfireRespawnConfig.get();
-        } else if (event.getConfig().getSpec() == SERVER_SPEC) {
-            Server.estusFlaskBaseHeal = SERVER.estusFlaskBaseHealConfig.get();
-            Server.estusFlaskHealPerLevel = SERVER.estusFlaskHealPerLevelConfig.get();
-            Server.reinforceDamagePerLevel = SERVER.reinforceDamagePerLevelConfig.get();
         }
     }
 }

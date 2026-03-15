@@ -11,7 +11,7 @@ import wehavecookies56.bonfires.advancements.BonfireLitTrigger;
 import wehavecookies56.bonfires.blocks.AshBonePileBlock;
 import wehavecookies56.bonfires.data.BonfireHandler;
 import wehavecookies56.bonfires.data.DiscoveryHandler;
-import wehavecookies56.bonfires.data.EstusHandler;
+import wehavecookies56.bonfires.data.LastRestedHandler;
 import wehavecookies56.bonfires.packets.Packet;
 import wehavecookies56.bonfires.packets.PacketHandler;
 import wehavecookies56.bonfires.packets.client.*;
@@ -73,7 +73,7 @@ public class LightBonfire extends Packet<LightBonfire> {
                 if (!BonfiresConfig.Common.disableBonfireRespawn) {
                     player.setRespawnPosition(te.getLevel().dimension(), te.getBlockPos(), player.getYRot(), false, true);
                 }
-                EstusHandler.getHandler(player).setLastRested(te.getID());
+                LastRestedHandler.getHandler(player).setLastRested(te.getID());
                 DiscoveryHandler.getHandler(player).discover(id);
                 BonfireLitTrigger.TRIGGER_BONFIRE_LIT.trigger(player);
                 PacketHandler.sendToAll(new SyncBonfire(te.isBonfire(), te.getBonfireType(), te.isLit(), te.getID(), te));

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "item": "bonfires:coiled_sword"
+    },
+    "title": {
+      "translate": "advancements.bonfires.coiled_sword"
+    },
+    "description": {
+      "translate": "advancements.bonfires.coiled_sword.desc"
+    }
+  },
+  "parent": "bonfires:bonfires/root",
+  "criteria": {
+    "coiled_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["bonfires:coiled_sword"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [["coiled_sword"]]
+}

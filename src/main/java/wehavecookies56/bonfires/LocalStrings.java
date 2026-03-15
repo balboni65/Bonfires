@@ -36,7 +36,6 @@ public class LocalStrings {
             BUTTON_LEAVE = "button.bonfires.leave",
             BUTTON_ACCEPT = "button.bonfires.accept",
             BUTTON_SET_PRIVATE = "button.bonfires.set_private",
-            BUTTON_REINFORCE = "button.bonfires.reinforce",
 
             NARRATION_BUTTON_CHECKBOX_CHECKED = "narration.bonfires.button.checkbox.checked",
             NARRATION_BUTTON_CHECKBOX_UNCHECKED = "narration.bonfires.button.checkbox.unchecked",
@@ -44,15 +43,9 @@ public class LocalStrings {
             TEXT_NAME = "text.bonfires.name",
             TEXT_LIT = "bonfire.lit",
             TEXT_PRIVATE = "text.bonfires.private",
-            TEXT_REINFORCE = "text.bonfires.reinforce",
             TEXT_MAX_LEVEL = "text.bonfires.max_level",
             TEXT_ENEMY_NEARBY = "text.bonfires.enemy_nearby",
-            TEXT_REINFORCE_ATTACK = "text.bonfires.reinforce.attack",
-            TEXT_REINFORCE_HEAL = "text.bonfires.reinforce.heal",
-            TEXT_REINFORCE_MAX = "text.bonfires.reinforce.max",
 
-            TOOLTIP_ESTUS_HEAL = "tooltip.bonfires.estus.heal",
-            TOOLTIP_REINFORCE = "tooltip.bonfires.reinforce",
             TOOLTIP_UNLIT = "tooltip.bonfires.unlit",
 
             TILEENTITY_BONFIRE_LABEL = "tileentity.bonfires.bonfire.label",

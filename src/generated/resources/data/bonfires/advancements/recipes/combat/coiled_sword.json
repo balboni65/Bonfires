@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_ash_bone_pile": {
+    "has_iron_sword": {
       "conditions": {
         "items": [
           {
             "items": [
-              "bonfires:ash_bone_pile"
+              "minecraft:iron_sword"
             ]
           }
         ]
@@ -22,7 +22,7 @@
   },
   "requirements": [
     [
-      "has_ash_bone_pile",
+      "has_iron_sword",
       "has_the_recipe"
     ]
   ],

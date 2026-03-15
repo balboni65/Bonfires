@@ -1,20 +1,10 @@
 {
     "itemGroup.bonfires": "Falo'",
 
-    "block.bonfires.ash_block": "Blocco di cenere",
     "block.bonfires.ash_bone_pile": "Pila di ossa e cenere",
 
-    "item.bonfires.ash_pile": "Pila di cenere",
     "item.bonfires.coiled_sword": "Spada a spirale",
-    "item.bonfires.estus_flask": "Fiaschetta Estus",
     "item.bonfires.homeward_bone": "Osso del ritorno",
-    "item.bonfires.coiled_sword_fragment": "Frammento di spada a spirale",
-    "item.bonfires.estus_shard": "Scheggia Estus",
-    "item.bonfires.titanite_shard": "Frammento di Titanite",
-    "item.bonfires.large_titanite_shard": "Grande frammento di Titanite",
-    "item.bonfires.titanite_chunk": "Pezzo di Titanite",
-    "item.bonfires.titanite_slab": "Lastra di Titanite",
-    "item.bonfires.undead_bone_shard": "Frammento di osso di non morto",
 
     "command.bonfires.match": "Trovato %1$s falo' corrispondente a %2$s",
     "command.bonfires.nomatch": "Trovato nessun falo' corrispondente a %1$s",
@@ -46,30 +36,18 @@
     "button.bonfires.leave": "Lascia",
     "button.bonfires.accept": "Accetta",
     "button.bonfires.set_private": "Imposta privato",
-    "button.bonfires.reinforce": "Rinforza",
 
     "text.bonfires.name": "Inserisci un nome per il Falo'",
     "bonfire.lit": "FALO' ACCESO",
     "text.bonfires.private": "(Privato)",
-    "text.bonfires.reinforce": "Seleziona un oggetto da rinforzare",
     "text.bonfires.max_level": "Massimo livello",
-
-    "tooltip.bonfires.reinforce": "Rinforzato: +%1$s danno",
 
     "tileentity.bonfires.bonfire.label": "%1$s (Privato)",
 
-    "advancements.bonfires.ash_pile": "Ottieni Cenere",
-    "advancements.bonfires.ash_pile.desc": "Bruciato un mob in modo croccante",
+    "advancements.bonfires.root": "This is Falo'",
+    "advancements.bonfires.root.desc": "",
     "advancements.bonfires.bonfire_lit": "Accensione",
     "advancements.bonfires.bonfire_lit.desc": "Accendi la fiamma di un Falo' per la prima volta",
-    "advancements.bonfires.root": "This is Falo'",
-    "advancements.bonfires.root.desc": "Muori per la prima volta",
-    "advancements.bonfires.coiled_sword_fragment": "Falo' distrutto",
-    "advancements.bonfires.coiled_sword_fragment.desc": "Ottieni un frammento di spada a spirale",
-    "advancements.bonfires.estus_flask": "Fiaschetta Estus",
-    "advancements.bonfires.estus_flask.desc": "Ottieni una Fiaschetta Estus",
-    "advancements.bonfires.estus_shard": "Scheggia Estus",
-    "advancements.bonfires.estus_shard.desc": "Ottieni una Scheggia Estus",
     "advancements.bonfires.homeward_bone": "Osso del ritorno",
     "advancements.bonfires.homeward_bone.desc": "Ottieni un Osso del ritorno",
     "advancements.bonfires.ash_bone_pile": "A meta' strada",

@@ -32,27 +32,47 @@ public class DimensionTabButton extends Button {
     }
 
     private Item getIcon() {
-        if (icon == Items.FILLED_MAP) {
-            List<String> icons = BonfiresConfig.Client.tabIcons;
-            for (String s : icons) {
-                String[] split = s.split("=");
-                if (split.length == 2) {
-                    String dimID = split[0];
-                    String item = split[1];
-                    if (dimID.equals(dimension.location().toString())) {
-                        if (ForgeRegistries.ITEMS.containsKey(new ResourceLocation(item))) {
-                            return icon = ForgeRegistries.ITEMS.getValue(new ResourceLocation(item));
-                        } else {
-                            return icon;
-                        }
-                    }
-                } else {
-                    Bonfires.LOGGER.error(s + " is an invalid icon setting");
-                }
-            }
-        } else {
+        if (dimension == null) {
             return icon;
         }
+
+        if (icon != Items.FILLED_MAP) {
+            return icon;
+        }
+
+        List<String> icons = BonfiresConfig.Client.tabIcons;
+        for (String s : icons) {
+            String[] split = s.split("=");
+            if (split.length != 2) {
+                Bonfires.LOGGER.error("{} is an invalid icon setting", s);
+                continue;
+            }
+
+            String dimID = split[0].trim();
+            String itemId = split[1].trim();
+
+            if (!dimID.equals(dimension.location().toString())) {
+                continue;
+            }
+
+            ResourceLocation itemLocation = ResourceLocation.tryParse(itemId);
+            if (itemLocation == null) {
+                Bonfires.LOGGER.error("{} is an invalid item id in tabIcons", itemId);
+                return icon;
+            }
+
+            if (ForgeRegistries.ITEMS.containsKey(itemLocation)) {
+                Item found = ForgeRegistries.ITEMS.getValue(itemLocation);
+                if (found != null) {
+                    icon = found;
+                }
+            } else {
+                Bonfires.LOGGER.error("{} does not exist in item registry", itemId);
+            }
+
+            return icon;
+        }
+
         return icon;
     }
 

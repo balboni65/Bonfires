@@ -14,14 +14,17 @@ import java.util.List;
 
 public class BonfireCustomButton extends Button {
 
-    private int id;
-    private final ResourceLocation TRAVEL_TEX = new ResourceLocation(Bonfires.modid, "textures/gui/travel_menu.png");
+    private static final ResourceLocation TRAVEL_TEX =
+            new ResourceLocation(Bonfires.modid, "textures/gui/travel_menu.png");
 
     public enum ButtonType {
-        SCREENSHOT(240, 42, "tooltip.bonfires.screenshot"), INFO(240, 58, "tooltip.bonfires.info");
+        SCREENSHOT(240, 42, "tooltip.bonfires.screenshot"),
+        INFO(240, 58, "tooltip.bonfires.info");
 
-        int u, v;
-        public String translationKey;
+        final int u;
+        final int v;
+        final String translationKey;
+
         ButtonType(int u, int v, String translationKey) {
             this.u = u;
             this.v = v;
@@ -29,28 +32,38 @@ public class BonfireCustomButton extends Button {
         }
     }
 
-    ButtonType type;
+    private final ButtonType type;
+
     public BonfireCustomButton(int buttonId, int x, int y, ButtonType type, OnPress onPress) {
         super(new Builder(Component.empty(), onPress).pos(x, y).size(16, 16));
-        this.id = buttonId;
         this.type = type;
     }
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        if (visible) {
-            guiGraphics.setColor(1, 1, 1, 1);
-            if (mouseX >= getX() && mouseX <= getX() + width && mouseY >= getY() && mouseY <= getY() + height) {
-                RenderSystem.setShaderColor(1, 1, 1, 1);
-            } else {
-                RenderSystem.setShaderColor(0.8F, 0.8F, 0.8F, 1F);
-            }
-            guiGraphics.blit(TRAVEL_TEX, getX(), getY(), type.u, type.v, width, height);
-            if (mouseX >= getX() && mouseX <= getX() + width && mouseY >= getY() && mouseY <= getY() + height) {
-                List<FormattedCharSequence> lines = new ArrayList<>();
-                lines.add(Component.translatable(type.translationKey).getVisualOrderText());
-                guiGraphics.renderTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY);
-            }
+        if (!visible) {
+            return;
+        }
+
+        guiGraphics.setColor(1, 1, 1, 1);
+
+        boolean hovered = mouseX >= getX()
+                && mouseX <= getX() + width
+                && mouseY >= getY()
+                && mouseY <= getY() + height;
+
+        if (hovered) {
+            RenderSystem.setShaderColor(1, 1, 1, 1);
+        } else {
+            RenderSystem.setShaderColor(0.8F, 0.8F, 0.8F, 1F);
+        }
+
+        guiGraphics.blit(TRAVEL_TEX, getX(), getY(), type.u, type.v, width, height);
+
+        if (hovered) {
+            List<FormattedCharSequence> lines = new ArrayList<>();
+            lines.add(Component.translatable(type.translationKey).getVisualOrderText());
+            guiGraphics.renderTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY);
         }
     }
 }

@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import wehavecookies56.bonfires.setup.ItemSetup;
+import net.minecraft.world.item.Items;
 
 public class CoiledSwordItem extends SwordItem {
 
@@ -38,10 +38,9 @@ public class CoiledSwordItem extends SwordItem {
             public int getEnchantmentValue() {
                 return 0;
             }
-
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(ItemSetup.titanite_shard.get());
+                return Ingredient.of(Items.IRON_INGOT);
             }
         }, 3, -2.4F, new Properties().stacksTo(1));
     }

@@ -16,7 +16,7 @@ import wehavecookies56.bonfires.client.gui.BonfireScreen;
 import wehavecookies56.bonfires.client.gui.CreateBonfireScreen;
 import wehavecookies56.bonfires.data.BonfireHandler;
 import wehavecookies56.bonfires.data.DiscoveryHandler;
-import wehavecookies56.bonfires.data.EstusHandler;
+import wehavecookies56.bonfires.data.LastRestedHandler;
 import wehavecookies56.bonfires.packets.client.*;
 import wehavecookies56.bonfires.tiles.BonfireTileEntity;
 
@@ -33,7 +33,7 @@ public class ClientPacketHandler {
         return new DistExecutor.SafeRunnable() {
             @Override
             public void run() {
-                Minecraft.getInstance().setScreen(new BonfireScreen((BonfireTileEntity) Minecraft.getInstance().level.getBlockEntity(packet.tileEntity), packet.ownerNames, packet.dimensions.stream().filter(dim -> !BonfiresConfig.Client.hiddenDimensions.contains(dim.location().toString())).toList(), packet.registry, packet.canReinforce));
+                Minecraft.getInstance().setScreen(new BonfireScreen((BonfireTileEntity) Minecraft.getInstance().level.getBlockEntity(packet.tileEntity), packet.ownerNames, packet.dimensions.stream().filter(dim -> !BonfiresConfig.Client.hiddenDimensions.contains(dim.location().toString())).toList(), packet.registry));
             }
         };
     }
@@ -97,17 +97,6 @@ public class ClientPacketHandler {
             @Override
             public void run() {
                 BonfireHandler.getHandler(Minecraft.getInstance().level).getRegistry().setBonfires(packet.bonfires);
-            }
-        };
-    }
-
-    public static DistExecutor.SafeRunnable syncEstusData(UUID lastRested, int uses) {
-        return new DistExecutor.SafeRunnable() {
-            @Override
-            public void run() {
-                EstusHandler.IEstusHandler handler = EstusHandler.getHandler(Minecraft.getInstance().player);
-                handler.setLastRested(lastRested);
-                handler.setUses(uses);
             }
         };
     }

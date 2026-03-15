@@ -14,7 +14,7 @@ import net.minecraftforge.fml.DistExecutor;
 import wehavecookies56.bonfires.bonfire.Bonfire;
 import wehavecookies56.bonfires.client.ClientPacketHandler;
 import wehavecookies56.bonfires.data.BonfireHandler;
-import wehavecookies56.bonfires.data.EstusHandler;
+import wehavecookies56.bonfires.data.LastRestedHandler;
 import wehavecookies56.bonfires.world.BonfireTeleporter;
 
 import java.util.UUID;
@@ -29,7 +29,7 @@ public class HomewardBoneItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
         if (!world.isClientSide) {
             if (player.getServer() != null) {
-                UUID lastRested = EstusHandler.getHandler(player).lastRested();
+                UUID lastRested = LastRestedHandler.getHandler(player).lastRested();
                 if (lastRested != null) {
                     Bonfire bonfire = BonfireHandler.getServerHandler(world.getServer()).getRegistry().getBonfire(lastRested);
                     if (bonfire != null) {
@@ -40,7 +40,7 @@ public class HomewardBoneItem extends Item {
                 }
             }
         } else {
-            UUID lastRested = EstusHandler.getHandler(player).lastRested();
+            UUID lastRested = LastRestedHandler.getHandler(player).lastRested();
             if (lastRested != null) {
                 Bonfire bonfire = BonfireHandler.getHandler(world).getRegistry().getBonfire(lastRested);
                 if (bonfire != null) {

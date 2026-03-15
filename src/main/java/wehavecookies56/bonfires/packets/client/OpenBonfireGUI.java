@@ -23,23 +23,20 @@ public class OpenBonfireGUI extends Packet<OpenBonfireGUI> {
     public Map<UUID, String>  ownerNames;
     public BonfireRegistry registry;
     public List<ResourceKey<Level>> dimensions;
-    public boolean canReinforce;
 
     public OpenBonfireGUI(FriendlyByteBuf buffer) {
         super(buffer);
     }
 
-    public OpenBonfireGUI(BonfireTileEntity bonfire, Map<UUID, String> ownerNames, BonfireRegistry registry, boolean canReinforce) {
+    public OpenBonfireGUI(BonfireTileEntity bonfire, Map<UUID, String> ownerNames, BonfireRegistry registry) {
         this.ownerNames = ownerNames;
         this.tileEntity = bonfire.getBlockPos();
         this.registry = registry;
         this.dimensions = new ArrayList<>(ServerLifecycleHooks.getCurrentServer().levelKeys());
-        this.canReinforce = canReinforce;
     }
 
     @Override
     public void decode(FriendlyByteBuf buffer) {
-        canReinforce = buffer.readBoolean();
         CompoundTag owners = buffer.readNbt();
         ownerNames = new HashMap<>();
         owners.getAllKeys().forEach(s -> {
@@ -57,7 +54,6 @@ public class OpenBonfireGUI extends Packet<OpenBonfireGUI> {
 
     @Override
     public void encode(FriendlyByteBuf buffer) {
-        buffer.writeBoolean(canReinforce);
         CompoundTag owners = new CompoundTag();
         ownerNames.forEach((uuid, s) -> owners.putString(uuid.toString(), s));
         buffer.writeNbt(owners);

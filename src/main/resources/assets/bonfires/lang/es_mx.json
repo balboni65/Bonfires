@@ -1,20 +1,10 @@
 {
     "itemGroup.bonfires": "Hogueras",
 
-    "block.bonfires.ash_block": "Bloque de ceniza",
     "block.bonfires.ash_bone_pile": "Pila de huesos y ceniza",
 
-    "item.bonfires.ash_pile": "Pila de ceniza",
     "item.bonfires.coiled_sword": "Espada en espiral",
-    "item.bonfires.estus_flask": "Frasco de Estus",
     "item.bonfires.homeward_bone": "Hueso de regreso",
-    "item.bonfires.coiled_sword_fragment": "Fragmento de Espada en espiral",
-    "item.bonfires.estus_shard": "Fragmento de estus",
-    "item.bonfires.titanite_shard": "Fragmento de titanita",
-    "item.bonfires.large_titanite_shard": "Fragmento de titanita grande",
-    "item.bonfires.titanite_chunk": "Trozo de titanita",
-    "item.bonfires.titanite_slab": "Losa de titanita",
-    "item.bonfires.undead_bone_shard": "Fragmento de hueso cenizo",
 
     "command.bonfires.match": "Se encontraron %1$s hoguera(s) que coinciden %2$s",
     "command.bonfires.nomatch": "No se encontraron hogueras que coincidan %1$s",
@@ -46,7 +36,6 @@
     "button.bonfires.leave": "Salir",
     "button.bonfires.accept": "Aceptar",
     "button.bonfires.set_private": "hacer privada",
-    "button.bonfires.reinforce": "Reforzar",
 
     "text.bonfires.name": "Introduce un nombre para la Hoguera",
     "bonfire.lit": "HOGUERA ENCENDIDA",
@@ -54,18 +43,10 @@
 
     "tileentity.bonfires.bonfire.label": "%1$s (Privada)",
 
-    "advancements.bonfires.ash_pile": "Adquerir ceniza",
-    "advancements.bonfires.ash_pile.desc": "Quema un mob hasta matarlo",
+    "advancements.bonfires.root": "This is Hogueras",
+    "advancements.bonfires.root.desc": "",
     "advancements.bonfires.bonfire_lit": "Avivar",
     "advancements.bonfires.bonfire_lit.desc": "Enciende una hoguera por primera vez",
-    "advancements.bonfires.root": "This is Hogueras",
-    "advancements.bonfires.root.desc": "Muere por primera vez",
-    "advancements.bonfires.coiled_sword_fragment": "Hoguera destruida",
-    "advancements.bonfires.coiled_sword_fragment.desc": "Adquiere Fragmento de Espada en espiral",
-    "advancements.bonfires.estus_flask": "Frasco de estus",
-    "advancements.bonfires.estus_flask.desc": "Adquiere un Frasco de estus",
-    "advancements.bonfires.estus_shard": "Fragmento de estus",
-    "advancements.bonfires.estus_shard.desc": "Adquiere un Fragmento de estus",
     "advancements.bonfires.homeward_bone": "Hueso de regreso",
     "advancements.bonfires.homeward_bone.desc": "Acquire a Homeward Bone Adquiere un Hueso de regreso",
     "advancements.bonfires.ash_bone_pile": "A medio camino",

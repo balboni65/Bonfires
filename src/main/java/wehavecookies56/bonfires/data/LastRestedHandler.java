@@ -18,55 +18,51 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public class EstusHandler {
+public class LastRestedHandler {
 
     public static void init() {
-        MinecraftForge.EVENT_BUS.register(new EstusHandler());
+        MinecraftForge.EVENT_BUS.register(new LastRestedHandler());
     }
-
-    @SubscribeEvent
-    public static void register(RegisterCapabilitiesEvent event) {}
 
     @SubscribeEvent
     public void attachCapabilities(AttachCapabilitiesEvent<Entity> event) {
         if (event.getObject() instanceof Player) {
-            event.addCapability(new ResourceLocation(Bonfires.modid, "estus"), new Provider());
+            event.addCapability(new ResourceLocation(Bonfires.modid, "last_rested"), new Provider());
         }
     }
 
     @SubscribeEvent
     public void playerClone(PlayerEvent.Clone event) {
         event.getOriginal().reviveCaps();
-        final IEstusHandler original = getHandler(event.getOriginal());
-        final IEstusHandler clone = getHandler(event.getEntity());
-        clone.setUses(original.uses());
-        clone.setLastRested(original.lastRested());
+        final ILastRestedHandler original = getHandler(event.getOriginal());
+        final ILastRestedHandler clone = getHandler(event.getEntity());
+
+        if (original != null && clone != null) {
+            clone.setLastRested(original.lastRested());
+        }
+
         event.getOriginal().invalidateCaps();
     }
 
-    public static IEstusHandler getHandler(Player player) {
-        LazyOptional<IEstusHandler> estusHandler = player.getCapability(CAPABILITY_ESTUS, null);
-        return estusHandler.orElse(null);
+    public static ILastRestedHandler getHandler(Player player) {
+        LazyOptional<ILastRestedHandler> lastRestedHandler = player.getCapability(CAPABILITY_LAST_RESTED, null);
+        return lastRestedHandler.orElse(null);
     }
 
-    public static final Capability<IEstusHandler> CAPABILITY_ESTUS = CapabilityManager.get(new CapabilityToken<>() {});
+    public static final Capability<ILastRestedHandler> CAPABILITY_LAST_RESTED =
+            CapabilityManager.get(new CapabilityToken<>() {});
 
-    public interface IEstusHandler extends INBTSerializable<CompoundTag> {
+    public interface ILastRestedHandler extends INBTSerializable<CompoundTag> {
         UUID lastRested();
         void setLastRested(UUID id);
-        int uses();
-        void setUses(int uses);
     }
 
-    public static class Default implements IEstusHandler {
-        private int uses = 3;
+    public static class Default implements ILastRestedHandler {
         private UUID bonfire;
-
 
         @Override
         public CompoundTag serializeNBT() {
             final CompoundTag tag = new CompoundTag();
-            tag.putInt("uses", uses());
             if (lastRested() != null) {
                 tag.putUUID("lastRested", lastRested());
             }
@@ -75,7 +71,6 @@ public class EstusHandler {
 
         @Override
         public void deserializeNBT(CompoundTag tag) {
-            setUses(tag.getInt("uses"));
             if (tag.contains("lastRested")) {
                 setLastRested(tag.getUUID("lastRested"));
             }
@@ -90,25 +85,15 @@ public class EstusHandler {
         public void setLastRested(UUID id) {
             bonfire = id;
         }
-
-        @Override
-        public int uses() {
-            return this.uses;
-        }
-
-        @Override
-        public void setUses(int uses) {
-            this.uses = uses;
-        }
     }
 
     public static class Provider implements ICapabilityProvider, ICapabilitySerializable<CompoundTag> {
-        IEstusHandler instance = new Default();
+        private final ILastRestedHandler instance = new Default();
 
         @Nonnull
         @Override
         public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-            return CAPABILITY_ESTUS.orEmpty(cap, LazyOptional.of(() -> instance));
+            return CAPABILITY_LAST_RESTED.orEmpty(cap, LazyOptional.of(() -> instance));
         }
 
         @Override
@@ -121,5 +106,4 @@ public class EstusHandler {
             instance.deserializeNBT(nbt);
         }
     }
-
 }

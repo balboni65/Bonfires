@@ -4,25 +4,27 @@
   "group": "bonfires",
   "key": {
     "A": {
-      "item": "bonfires:ash_pile"
+      "item": "minecraft:iron_sword"
     },
-    "F": {
-      "item": "minecraft:fire_charge"
-    },
-    "L": {
-      "item": "minecraft:lava_bucket"
-    },
-    "O": {
-      "tag": "forge:obsidian"
-    },
-    "S": {
-      "item": "minecraft:diamond_sword"
+    "B": [
+      {
+        "item": "minecraft:lava_bucket"
+      },
+      {
+        "item": "minecraft:magma_block"
+      },
+      {
+        "item": "minecraft:blaze_rod"
+      }
+    ],
+    "C": {
+      "item": "minecraft:raw_copper"
     }
   },
   "pattern": [
-    "OLO",
-    "FSF",
-    "OAO"
+    "CAC",
+    "CAC",
+    "CBC"
   ],
   "result": {
     "item": "bonfires:coiled_sword"
